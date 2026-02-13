@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+
+    <title>DRF Tutorial</title>
+    <style>
+        /* Centering the content */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1a1a1a;
+            /* Dark background for contrast */
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Colorful text */
+        h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(90deg, #ff6ec4, #7873f5, #42e695, #fddb92, #ff6ec4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientAnimation 5s ease infinite;
+        }
+
+        /* Gradient animation */
+        @keyframes gradientAnimation {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        h1 {
+            background-size: 400% 400%;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1>Django Rest Framework Tutorial</h1>
+    <script>
+        // Get CSRF token from meta tag
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        // Helper function to handle fetch
+        async function request(url, method = 'GET', data = null) {
+            const options = {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken, // CSRF header
+                },
+            };
+
+            if (data) {
+                options.body = JSON.stringify(data);
+            }
+
+            try {
+                const response = await fetch(url, options);
+                const result = await response.json(); // Expect JSON response
+                return result;
+            } catch (error) {
+                console.error('Error:', error);
+                return { error: true, message: error.message };
+            }
+        }
+
+        request('urls', 'GET').then(data => {
+            console.log('GET:', data);
+        });
+
+    </script>
+</body>
+
+</html>
